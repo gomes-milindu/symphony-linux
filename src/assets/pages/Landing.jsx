@@ -12,6 +12,7 @@ import LandingLeftCurve from "../components/LandingLeftCurve";
 import LandingRightCurve from "../components/LandingRightCurve";
 import { useEffect } from "react";
 import { ClassPage, EventPage } from "../data/AssetsLinks.js";
+import TopStudents from "../components/TopStudents.jsx";
 
 export default function Landing() {
 
@@ -40,9 +41,10 @@ export default function Landing() {
       </Reveal>
       <LandingLeftCurve />
       
-      <Reveal>
+      
         <Student />
-      </Reveal>
+        {/* <TopStudents/> */}
+      
       {/* <LandingRightCurve />  */}
       <ClassCartSet />
 
