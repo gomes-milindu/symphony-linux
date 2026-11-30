@@ -104,7 +104,7 @@ export default function TopStudents() {
             className="absolute w-44 h-64 sm:w-48 sm:h-72 bg-white rounded-[26px] sm:rounded-[28px] border-[3px] border-yellow-400 p-[9px] sm:p-[10px] shadow-[0_14px_34px_-6px_rgba(224,138,0,0.16)] transition-[border-color,box-shadow] duration-300 hover:border-[#FFC107] hover:shadow-[0_16px_38px_-6px_rgba(255,193,7,0.32)] flex flex-col cursor-pointer select-none font-secondary"
           >
             {/* Image Frame */}
-            <div className="w-full aspect-[1/1.03] shrink-0 rounded-[18px] sm:rounded-[20px] bg-[#FFF4D2] overflow-hidden shadow-[0_6px_14px_-3px_rgba(200,124,3,0.22)]">
+            <div className="w-full h-[108px] sm:h-[126px] shrink-0 rounded-[18px] sm:rounded-[20px] bg-[#FFF4D2] overflow-hidden shadow-[0_6px_14px_-3px_rgba(200,124,3,0.22)]">
               <img
                 src={student.image}
                 alt={student.name}
@@ -113,11 +113,14 @@ export default function TopStudents() {
             </div>
 
             {/* Student Info */}
-            <div className="flex-1 flex flex-col justify-center items-center px-1.5 text-center">
-              <h3 className="text-[15px] sm:text-[17px] font-light text-[#2B2B2B] leading-tight tracking-[-0.01em] line-clamp-1">
+            <div className="flex-1 flex flex-col justify-center items-center px-1 pt-1.5 text-center">
+              <h3 className="text-[11px] sm:text-[12px] font-medium text-[#2B2B2B] leading-tight tracking-[-0.01em]">
                 {student.name}
               </h3>
-              <p className="mt-1 text-[10px] sm:text-[11px] font-medium text-[#C87C03] tracking-[0.02em] leading-snug line-clamp-2">
+              <span className="mt-1 text-[8.5px] sm:text-[9.5px] font-semibold uppercase tracking-[0.05em] text-[#C87C03]">
+                {student.instrument}
+              </span>
+              <p className="mt-1 text-[8.5px] sm:text-[9.5px] font-normal text-[#454545] leading-[1.3]">
                 {student.achievement}
               </p>
             </div>
