@@ -143,21 +143,23 @@ export default function TopStudents() {
               zIndex: 20 - absOffset,
               pointerEvents: isVisible ? "auto" : "none",
             }}
-            className="absolute w-44 h-64 sm:w-48 sm:h-72 rounded-xl overflow-hidden cursor-pointer shadow-xl select-none bg-neutral-900"
+            className="absolute w-44 h-64 sm:w-48 sm:h-72 bg-white rounded-[26px] sm:rounded-[28px] border-[3px] border-yellow-400 p-[9px] sm:p-[10px] shadow-[0_14px_34px_-6px_rgba(224,138,0,0.16)] transition-[border-color,box-shadow] duration-300 hover:border-[#FFC107] hover:shadow-[0_16px_38px_-6px_rgba(255,193,7,0.32)] flex flex-col cursor-pointer select-none font-secondary"
           >
-            <img
-              src={student.image}
-              alt={student.name}
-              className="w-full h-full object-cover pointer-events-none"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex flex-col justify-end p-4 text-white">
-              <span className="text-[10px] font-medium uppercase tracking-wider text-amber-400">
-                {student.instrument}
-              </span>
-              <h3 className="text-sm font-bold leading-tight mt-0.5">
+            {/* Image Frame */}
+            <div className="w-full aspect-[1/1.03] shrink-0 rounded-[18px] sm:rounded-[20px] bg-[#FFF4D2] overflow-hidden shadow-[0_6px_14px_-3px_rgba(200,124,3,0.22)]">
+              <img
+                src={student.image}
+                alt={student.name}
+                className="w-full h-full object-cover object-top pointer-events-none"
+              />
+            </div>
+
+            {/* Student Info */}
+            <div className="flex-1 flex flex-col justify-center items-center px-1.5 text-center">
+              <h3 className="text-[15px] sm:text-[17px] font-light text-[#2B2B2B] leading-tight tracking-[-0.01em] line-clamp-1">
                 {student.name}
               </h3>
-              <p className="text-[11px] text-gray-300 mt-0.5 line-clamp-1">
+              <p className="mt-1 text-[10px] sm:text-[11px] font-medium text-[#C87C03] tracking-[0.02em] leading-snug line-clamp-2">
                 {student.achievement}
               </p>
             </div>
