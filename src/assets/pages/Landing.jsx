@@ -41,10 +41,10 @@ export default function Landing() {
       </Reveal>
       <LandingLeftCurve />
       
-      <Reveal>
+      
         <Student />
-        <TopStudents/>
-      </Reveal>
+        {/* <TopStudents/> */}
+      
       {/* <LandingRightCurve />  */}
       <ClassCartSet />
 
