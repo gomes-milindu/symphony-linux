@@ -1,48 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
-
-const students = [
-  {
-    id: 1,
-    name: "Kasun Perera",
-    instrument: "Classical Piano",
-    achievement: "Trinity Grade 8 Distinction",
-    image:
-      "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=500&q=80",
-  },
-  {
-    id: 2,
-    name: "Nethmi Silva",
-    instrument: "Violin",
-    achievement: "National Youth Orchestra",
-    image:
-      "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=500&q=80",
-  },
-  {
-    id: 3,
-    name: "Ravindu Fernando",
-    instrument: "Electric Guitar",
-    achievement: "All-Island Best Guitarist",
-    image:
-      "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=500&q=80",
-  },
-  {
-    id: 4,
-    name: "Kavindi Jayawardena",
-    instrument: "Vocal & Opera",
-    achievement: "ABRSM Grade 8 Merit",
-    image:
-      "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=500&q=80",
-  },
-  {
-    id: 5,
-    name: "Dinuka Bandara",
-    instrument: "Drums & Percussion",
-    achievement: "Rockschool Distinction",
-    image:
-      "https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=500&q=80",
-  },
-];
+import { TopStudentsData as students } from "../data/TopStudentsData";
 
 export default function TopStudents() {
   const [activeIndex, setActiveIndex] = useState(2);
@@ -143,21 +101,26 @@ export default function TopStudents() {
               zIndex: 20 - absOffset,
               pointerEvents: isVisible ? "auto" : "none",
             }}
-            className="absolute w-44 h-64 sm:w-48 sm:h-72 rounded-xl overflow-hidden cursor-pointer shadow-xl select-none bg-neutral-900"
+            className="absolute w-44 h-64 sm:w-48 sm:h-72 bg-white rounded-[26px] sm:rounded-[28px] border-[3px] border-yellow-400 p-[9px] sm:p-[10px] shadow-[0_14px_34px_-6px_rgba(224,138,0,0.16)] transition-[border-color,box-shadow] duration-300 hover:border-[#FFC107] hover:shadow-[0_16px_38px_-6px_rgba(255,193,7,0.32)] flex flex-col cursor-pointer select-none font-secondary"
           >
-            <img
-              src={student.image}
-              alt={student.name}
-              className="w-full h-full object-cover pointer-events-none"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex flex-col justify-end p-4 text-white">
-              <span className="text-[10px] font-medium uppercase tracking-wider text-amber-400">
-                {student.instrument}
-              </span>
-              <h3 className="text-sm font-bold leading-tight mt-0.5">
+            {/* Image Frame */}
+            <div className="w-full h-[108px] sm:h-[126px] shrink-0 rounded-[18px] sm:rounded-[20px] bg-[#FFF4D2] overflow-hidden shadow-[0_6px_14px_-3px_rgba(200,124,3,0.22)]">
+              <img
+                src={student.image}
+                alt={student.name}
+                className="w-full h-full object-cover object-top pointer-events-none"
+              />
+            </div>
+
+            {/* Student Info */}
+            <div className="flex-1 flex flex-col justify-center items-center px-1 pt-1.5 text-center">
+              <h3 className="text-[11px] sm:text-[12px] font-medium text-[#2B2B2B] leading-tight tracking-[-0.01em]">
                 {student.name}
               </h3>
-              <p className="text-[11px] text-gray-300 mt-0.5 line-clamp-1">
+              <span className="mt-1 text-[8.5px] sm:text-[9.5px] font-semibold uppercase tracking-[0.05em] text-[#C87C03]">
+                {student.instrument}
+              </span>
+              <p className="mt-1 text-[8.5px] sm:text-[9.5px] font-normal text-[#454545] leading-[1.3]">
                 {student.achievement}
               </p>
             </div>
